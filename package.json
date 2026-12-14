@@ -1,0 +1,43 @@
+{
+  "name": "@eywaria-tpl-mcp/server",
+  "version": "1.0.0",
+  "description": "Transport adapter (stdio/HTTP) that boots the MCP server runtime",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "mcp-server": "dist/index.js"
+  },
+  "exports": {
+    "./McpServerApp": {
+      "types": "./src/McpServerApp.ts",
+      "import": "./src/McpServerApp.ts"
+    }
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "eywarian-node-dev --conditions=development src/index.ts",
+    "dev:tsx": "tsx watch --conditions=development src/index.ts",
+    "build": "tsup",
+    "start": "node dist/index.js",
+    "start:http": "cross-env MCP_TRANSPORT=http MCP_HTTP_PORT=4320 node dist/index.js",
+    "serve": "cross-env MCP_TRANSPORT=http node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eywaria-tpl-mcp/client": "workspace:*",
+    "@eywaria-tpl-mcp/core": "workspace:*",
+    "@eywaria-tpl-mcp/eywarian": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "dotenv": "17.4.2"
+  },
+  "devDependencies": {
+    "@eywaria-libs/eywarian-vite": "workspace:*",
+    "@types/node": "22.15.21",
+    "cross-env": "10.1.0",
+    "tsup": "8.5.1",
+    "tsx": "4.22.3",
+    "typescript": "6.0.3"
+  }
+}
