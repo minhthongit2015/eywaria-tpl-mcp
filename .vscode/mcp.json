@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "eywaria-tpl-mcp": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["packages/server/dist/index.js"]
+    }
+  }
+}

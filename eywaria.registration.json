@@ -1,0 +1,30 @@
+{
+  "$schema": "../../eywaria/packages/system/cli/registry-cli/schema/eywaria.registration.schema.json",
+  "schemaVersion": 1,
+  "eywarians": [
+    {
+      "eywarianId": "eywaria-tpl-mcp",
+      "displayName": "MCP server",
+      "kind": "standalone",
+      "definitions": ["packages/eywarian/src"],
+      "layer": {
+        "mode": "inherit"
+      }
+    }
+  ],
+  "apps": [
+    {
+      "id": "eywaria-tpl-mcp-server",
+      "name": "MCP server",
+      "kind": "server",
+      "path": "packages/server",
+      "eywarian": "eywaria-tpl-mcp",
+      "channels": ["web-cdn"],
+      "build": {
+        "command": "pnpm build",
+        "output": "dist",
+        "start": "pnpm serve"
+      }
+    }
+  ]
+}

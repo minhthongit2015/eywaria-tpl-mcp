@@ -1,0 +1,28 @@
+{
+  "name": "@eywaria-tpl-mcp/test",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The only package that owns test files — the tools, the core API, the eywarian contract, and the client bootstrap",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eywaria/eywaria-client": "workspace:*",
+    "@eywaria/eywaria-core": "workspace:*",
+    "@eywaria/eywarian-core": "workspace:*",
+    "@eywaria-tpl-mcp/client": "workspace:*",
+    "@eywaria-tpl-mcp/core": "workspace:*",
+    "@eywaria-tpl-mcp/eywarian": "workspace:*",
+    "@eywaria-tpl-mcp/server": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.29.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.21",
+    "typescript": "6.0.3",
+    "vitest": "4.1.7"
+  }
+}

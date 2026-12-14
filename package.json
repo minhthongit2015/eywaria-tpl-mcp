@@ -1,0 +1,31 @@
+{
+  "name": "@eywarians/eywaria-tpl-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.7",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @eywaria-tpl-mcp/server dev",
+    "start": "pnpm --filter @eywaria-tpl-mcp/server start",
+    "start:http": "pnpm --filter @eywaria-tpl-mcp/server start:http",
+    "build": "pnpm --filter \"@eywaria-tpl-mcp/*\" -r build",
+    "test": "pnpm --filter @eywaria-tpl-mcp/test test",
+    "typecheck": "pnpm --filter \"@eywaria-tpl-mcp/*\" -r typecheck",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.15.21",
+    "eslint": "10.4.0",
+    "eslint-config-prettier": "10.1.8",
+    "prettier": "3.8.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.59.4"
+  }
+}
