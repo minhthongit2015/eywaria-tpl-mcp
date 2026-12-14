@@ -18462,8 +18462,9 @@ function resolveAppHome(appId, options = {}) {
 
 // ../core/src/config.ts
 var LOG_LEVELS = ["debug", "info", "warn", "error"];
-function parseTransport(value) {
-  return value === "http" ? "http" : "stdio";
+function parseTransport(value, hostPort) {
+  if (value === "http" || value === "stdio") return value;
+  return hostPort === void 0 || hostPort.length === 0 ? "stdio" : "http";
 }
 function parseLogLevel(value) {
   return LOG_LEVELS.includes(value ?? "") ? value : "info";
@@ -18474,7 +18475,7 @@ function parseHttpPort(value) {
 }
 function loadConfig() {
   return {
-    transport: parseTransport(process.env.MCP_TRANSPORT),
+    transport: parseTransport(process.env.MCP_TRANSPORT, process.env.PORT),
     // A host that runs the server names its port in PORT; MCP_HTTP_PORT, set by `start:http`, wins locally.
     httpPort: parseHttpPort(process.env.MCP_HTTP_PORT ?? process.env.PORT),
     logLevel: parseLogLevel(process.env.LOG_LEVEL)
